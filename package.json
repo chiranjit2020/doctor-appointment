@@ -1,0 +1,17 @@
+{
+  "name": "multisep-form",
+  "version": "1.0.0",
+  "description": "Hey learners! 👋 Before jumping into `x-model`s and `next()` buttons, let’s pause and think like real developers. Because professional projects never start by writing code — they start with a clear understanding of:",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^8.17.1"
+  }
+}

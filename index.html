@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multistep Form</title>
+    <!-- Google Fonts CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Alpine JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+
+</head>
+
+<body class="font-[Geist] bg-zinc-950 text-white h-screen flex justify-center items-center">
+
+    <div class="p-[1px] rounded-lg bg-gradient-to-r from-zinc-700 via-zinc-800 to-zinc-700">
+
+        <div x-data="appointmentForm()" class="w-2xl mx-auto bg-zinc-900 p-10 rounded-lg border border-zinc-700">
+            
+            <!-- Step Indicators -->
+            <div class="flex items-center justify-between gap-10 mb-6 relative">
+
+                <!-- Horizontal connecting line (behind the steps) -->
+                <span class="absolute block top-1/2 left-0 w-full h-[1px] bg-zinc-700"></span>
+
+                <!-- Dynamic step indicators -->
+                <template x-for="n in totalSteps" :key="n">
+                    <div :class="{
+                        'bg-zinc-600 text-white': currentStep === n,
+                        'bg-zinc-800 text-gray-400': currentStep !== n
+                    }" class="w-16 h-8 flex items-center justify-center rounded-full text-sm font-semibold z-10">
+                        <span x-text="`Step ${n}`"></span>
+                    </div>
+                </template>
+            </div>
+
+
+            <!-- Step 1: Patient Details -->
+            <div x-show="currentStep === 1" x-cloak>
+                <h2 class="text-xl font-semibold mb-4">Patient Information</h2>
+                <label>Name:
+                    <input type="text" x-model.debounce.500ms="form.name"
+                        class="border border-zinc-700 p-2 my-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500 rounded">
+                    <p class="text-red-700 text-sm" x-show="errors.name" x-text="errors.name"></p>
+                </label>
+
+                <label class="block mt-2">Age:
+                    <input type="number" x-model="form.age"
+                        class="border border-zinc-700 p-2 my-2 rounded w-full focus:border-sky-500 focus:outline focus:outline-sky-500">
+                    <p class="text-red-700 text-sm" x-show="errors.age" x-text="errors.age"></p>
+                </label>
+
+                <label class="block mt-2">Gender:
+                    <select x-model="form.gender"
+                        class="appearance-none bg-zinc-900 text-white rounded border border-zinc-700 p-2 mt-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500">
+                        <option value="" class="bg-zinc-700 text-white">Select</option>
+                        <option value="Male" class="bg-zinc-700 text-white">Male</option>
+                        <option value="Female" class="bg-zinc-700 text-white">Female</option>
+                        <option value="Other" class="bg-zinc-700 text-white">Other</option>
+                    </select>
+                    <p class="text-red-700 text-sm" x-show="errors.gender" x-text="errors.gender"></p>
+                </label>
+            </div>
+
+            <!-- Step 2: Appointment Details -->
+            <div x-show="currentStep === 2" x-cloak>
+                <h2 class="text-xl font-semibold mb-4">Appointment Details</h2>
+
+                <label>Date:
+                    <input type="date" x-model="form.date"
+                        class="border border-zinc-700 p-2 mt-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500">
+                    <p class="text-red-700 text-sm" x-show="errors.date" x-text="errors.date"></p>
+                </label>
+
+                <label class="block mt-2">Time:
+                    <input type="time" x-model="form.time"
+                        class="border border-zinc-700 p-2 mt-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500">
+                    <p class="text-red-700 text-sm" x-show="errors.time" x-text="errors.time"></p>
+                </label>
+
+                <label class="block mt-2">Department:
+                    <select x-model="form.department"
+                        class="appearance-none bg-zinc-800 text-white border border-zinc-700 p-2 mt-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500">
+                        <option value="" class="bg-zinc-800 text-white">Select</option>
+                        <option value="Cardiology" class="bg-zinc-700 text-white">Cardiology</option>
+                        <option value="Neurology" class="bg-zinc-700 text-white">Neurology</option>
+                        <option value="Dermatology" class="bg-zinc-700 text-white">Dermatology</option>
+                    </select>
+                    <p class="text-red-700 text-sm" x-show="errors.department" x-text="errors.department"></p>
+                </label>
+
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div x-show="currentStep === 3" x-cloak>
+                <h2 class="text-xl font-semibold mb-4">Contact Details</h2>
+                
+                <label>Email:
+                    <input type="email" x-model.debounce.500ms="form.email"
+                        class="border border-zinc-700 p-2 mt-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500 rounded"
+                        autocomplete="off">
+                    <p class="text-red-700 text-sm" x-show="errors.email" x-text="errors.email"></p>
+                </label>
+                <label class="block mt-2">Phone:
+                    <input type="tel" x-model="form.phone"
+                        class="border border-zinc-700 p-2 mt-2 w-full focus:border-sky-500 focus:outline focus:outline-sky-500 rounded">
+                    <p class="text-red-700 text-sm" x-show="errors.phone" x-text="errors.phone"></p>
+                </label>
+                <label class="block mt-2">Additional Notes:
+                    <textarea x-model="form.notes"
+                        class="border border-zinc-700 p-2 mt-2 w-full h-30 focus:border-sky-500 focus:outline focus:outline-sky-500 rounded resize-none"></textarea>
+                </label>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-6">
+                <button x-show="currentStep > 1" @click="prevStep"
+                    class="bg-gray-500 text-white px-4 py-2 rounded">Back</button>
+                <button x-show="currentStep < totalSteps" @click="nextStep"
+                    class="bg-blue-600 text-white px-4 py-2 rounded">Next</button>
+                <button x-show="currentStep === totalSteps" @click="submitForm"
+                    class="bg-green-600 text-white px-4 py-2 rounded">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JS -->
+    <script src="./app.js"></script>
+</body>
+
+</html>
